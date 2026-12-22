@@ -105,12 +105,12 @@
     const row = $('#brandCirclesRow');
     if (row && BRANDS.length) {
       row.innerHTML = BRANDS.map((b) => `
-        <button type="button" class="brand-circle-item" data-quick="brand:${b.name}">
+        <a href="shop.html?brand=${encodeURIComponent(b.name)}" class="brand-circle-item">
           <div class="brand-circle-ring">
             <img src="${b.img}" alt="${brandName(b.name)}" loading="lazy" />
           </div>
           <span class="brand-circle-label">${brandName(b.name)}</span>
-        </button>
+        </a>
       `).join('');
     }
     const ddMenu = $('#brandsDropdownMenu');
