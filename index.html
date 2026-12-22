@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOMERA | جلوميرا للعطور الفاخرة</title>
+  <meta name="description" content="GLOMERA Haute Parfumerie — Ibraq & Assaf authentic fragrances, musk, tobacco, diamond editions, and luxury gift boxes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=El+Messiri:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <span data-i18n="announcement"></span>
+  </div>
+
+  <!-- Luxury Top Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="icon-btn mobile-menu-only" id="openMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <a href="#top" class="brand-logo-link">
+          <img src="assets/images/glomera-logo-cropped.jpg" alt="GLOMERA" class="brand-logo-img" />
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link active" data-i18n="nav_home"></a>
+        <a href="shop.html" class="nav-link" data-i18n="nav_all"></a>
+        <a href="shop.html?badge=hot" class="nav-link" data-i18n="pill_hot"></a>
+        <a href="shop.html?gender=women" class="nav-link" data-i18n="gender_women"></a>
+        <a href="shop.html?gender=men" class="nav-link" data-i18n="gender_men"></a>
+        <a href="shop.html?gender=unisex" class="nav-link" data-i18n="gender_unisex"></a>
+        <a href="shop.html?collection=boxes" class="nav-link" data-i18n="nav_boxes"></a>
+        <div class="nav-dropdown-wrap" id="brandsDropdown">
+          <a href="brands.html" class="nav-link" id="brandsDropdownBtn">
+            <span data-i18n="nav_brands"></span> ▾
+          </a>
+          <div class="nav-dropdown-menu" id="brandsDropdownMenu"></div>
+        </div>
+      </nav>
+
+      <div class="header-right">
+        <button class="icon-btn" id="toggleSearchBtn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <button class="lang-toggle" id="langToggleBtn" type="button">
+          <span id="langLabel">EN</span>
+        </button>
+
+        <button class="icon-btn" id="openWishlistBtn" aria-label="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="icon-badge" id="wishlistBadge" data-count="0">0</span>
+        </button>
+
+        <button class="icon-btn" id="openCartBtn" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="icon-badge" id="cartBadge" data-count="0">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-bar-wrap" id="searchBarWrap">
+      <div class="container">
+        <div class="search-bar-box">
+          <svg class="search-bar-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" class="search-bar-input" data-i18n-placeholder="search_placeholder" />
+          <button type="button" id="clearSearchBtn" class="search-clear-btn" data-i18n="clear"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cinematic Haute Parfumerie Hero -->
+  <section class="hero" id="top">
+    <div class="hero-center">
+      <span class="hero-eyebrow" data-i18n="hero_eyebrow"></span>
+      <h1 class="hero-title display-font" data-i18n="hero_title"></h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle"></p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn-gold" data-i18n="hero_cta_shop"></a>
+        <button type="button" class="btn-gold-outline" id="heroBoxesBtn" data-i18n="hero_cta_boxes"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Maison Collections -->
+  <section class="editorial-collections">
+    <div class="container">
+      <div class="section-header-center">
+        <span class="section-kicker">HAUTE PARFUMERIE</span>
+        <h2 class="section-title display-font" data-i18n="houses_title"></h2>
+      </div>
+
+      <div class="brand-carousel-wrap" id="brandCarouselWrap">
+        <button type="button" class="carousel-nav-btn carousel-nav-prev" id="brandPrevBtn" aria-label="Previous">&#8249;</button>
+        <div class="brand-circles-row" id="brandCirclesRow"></div>
+        <button type="button" class="carousel-nav-btn carousel-nav-next" id="brandNextBtn" aria-label="Next">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Homepage Product Shelves (Tirhal-style Sections) -->
+  <section class="shelves-wrapper container" id="homeShelves"></section>
+
+  <!-- Full Filterable Catalog Section -->
+  <main class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="pills-scroll" id="collectionPills">
+        <button class="filter-pill active" data-pill="all" data-i18n="pill_all"></button>
+        <button class="filter-pill" data-pill="collection:diamond" data-i18n="pill_diamond"></button>
+        <button class="filter-pill" data-pill="collection:tobacco" data-i18n="pill_tobacco"></button>
+        <button class="filter-pill" data-pill="collection:musk" data-i18n="pill_musk"></button>
+        <button class="filter-pill" data-pill="collection:boxes" data-i18n="pill_boxes"></button>
+        <button class="filter-pill" data-pill="brand:Assaf" data-i18n="pill_assaf"></button>
+        <button class="filter-pill" data-pill="badge:hot" data-i18n="pill_hot"></button>
+        <button class="filter-pill" data-pill="badge:new" data-i18n="pill_new"></button>
+        <button class="filter-pill" data-pill="badge:sale" data-i18n="pill_sale"></button>
+      </div>
+
+      <div class="modern-filter-bar">
+        <div class="segmented-group" id="brandSegGroup">
+          <button type="button" class="seg-btn active" data-seg-brand="all" data-i18n="filter_brand_all"></button>
+          <button type="button" class="seg-btn" data-seg-brand="Ibraq" data-i18n="nav_ibraq"></button>
+          <button type="button" class="seg-btn" data-seg-brand="Assaf" data-i18n="nav_assaf"></button>
+        </div>
+
+        <div class="segmented-group" id="genderSegGroup">
+          <button type="button" class="seg-btn active" data-seg-gender="all" data-i18n="filter_gender_all"></button>
+          <button type="button" class="seg-btn" data-seg-gender="men" data-i18n="gender_men"></button>
+          <button type="button" class="seg-btn" data-seg-gender="women" data-i18n="gender_women"></button>
+          <button type="button" class="seg-btn" data-seg-gender="unisex" data-i18n="gender_unisex"></button>
+        </div>
+
+        <div class="results-meta" id="resultsMeta"></div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <h3 data-i18n="empty_title"></h3>
+        <p style="color:var(--text-muted);margin:8px 0 18px;" data-i18n="empty_desc"></p>
+        <button type="button" class="btn-gold" id="resetFiltersBtn" data-i18n="reset_filters"></button>
+      </div>
+
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+        <button type="button" class="btn-load-more" id="loadMoreBtn" data-i18n="load_more"></button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Gift Concierge Banner -->
+  <section class="container">
+    <div class="gift-banner">
+      <div>
+        <h3 class="display-font" data-i18n="gift_banner_title"></h3>
+        <p data-i18n="gift_banner_desc"></p>
+      </div>
+      <a href="shop.html?collection=boxes" class="btn-gold" data-i18n="promo_btn"></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/images/glomera-logo-cropped.jpg" alt="GLOMERA" class="footer-logo" />
+          <p class="footer-about-text" data-i18n="footer_about"></p>
+          <div class="footer-badges">
+            <span class="footer-pill" data-i18n="stat_authentic"></span>
+            <span class="footer-pill">IBRAQ • ASSAF</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title" data-i18n="footer_quick_links"></h4>
+          <ul class="footer-links">
+            <li><a href="shop.html" data-i18n="nav_all"></a></li>
+            <li><a href="brands.html" data-i18n="nav_brands"></a></li>
+            <li><a href="categories.html" data-i18n="nav_categories"></a></li>
+            <li><a href="wishlist.html" data-i18n="nav_wishlist"></a></li>
+            <li><a href="cart.html" data-i18n="nav_cart"></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title" data-i18n="footer_policies"></h4>
+          <ul class="footer-links">
+            <li><a href="about.html" data-i18n="nav_about"></a></li>
+            <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+            <li><a href="policies.html" data-i18n="nav_policies"></a></li>
+            <li data-i18n="policy_authentic"></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title" data-i18n="footer_contact"></h4>
+          <ul class="footer-links">
+            <li><a href="contact.html" data-i18n="nav_contact"></a></li>
+            <li><a href="https://wa.me/201000000000" target="_blank" rel="noopener" data-i18n="gift_banner_cta"></a></li>
+            <li data-i18n="footer_hours"></li>
+            <li data-i18n="footer_delivery"></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="copyright"></span>
+        <span>GLOMERA HAUTE PARFUMERIE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-out Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <aside class="drawer drawer-start" id="menuDrawer" aria-label="Navigation Menu">
+    <div class="drawer-header">
+      <h3 data-i18n="drawer_menu_title"></h3>
+      <button type="button" class="drawer-close" data-close-drawer>&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="nav-drawer-group">
+        <div class="nav-drawer-label" data-i18n="drawer_for"></div>
+        <button class="nav-drawer-item" data-drawer-filter="gender:men"><span data-i18n="gender_men"></span><span>›</span></button>
+        <button class="nav-drawer-item" data-drawer-filter="gender:women"><span data-i18n="gender_women"></span><span>›</span></button>
+        <button class="nav-drawer-item" data-drawer-filter="gender:unisex"><span data-i18n="gender_unisex"></span><span>›</span></button>
+      </div>
+
+      <div class="nav-drawer-group">
+        <div class="nav-drawer-label" data-i18n="drawer_offers"></div>
+        <button class="nav-drawer-item" data-drawer-filter="badge:sale"><span data-i18n="nav_offers"></span><span class="badge badge-sale" data-i18n="badge_sale"></span></button>
+        <button class="nav-drawer-item" data-drawer-filter="badge:hot"><span data-i18n="pill_hot"></span><span class="badge badge-hot" data-i18n="badge_hot"></span></button>
+        <button class="nav-drawer-item" data-drawer-filter="badge:new"><span data-i18n="pill_new"></span><span class="badge badge-new" data-i18n="badge_new"></span></button>
+      </div>
+
+      <div class="nav-drawer-group">
+        <div class="nav-drawer-label" data-i18n="drawer_type"></div>
+        <button class="nav-drawer-item" data-drawer-filter="type:original"><span data-i18n="type_original"></span><span>›</span></button>
+        <button class="nav-drawer-item" data-drawer-filter="type:inspired"><span data-i18n="type_inspired"></span><span>›</span></button>
+      </div>
+
+      <div class="nav-drawer-group">
+        <div class="nav-drawer-label" data-i18n="drawer_collections"></div>
+        <button class="nav-drawer-item" data-drawer-filter="brand:Ibraq"><span data-i18n="nav_ibraq"></span><span>53</span></button>
+        <button class="nav-drawer-item" data-drawer-filter="brand:Assaf"><span data-i18n="nav_assaf"></span><span>44</span></button>
+        <button class="nav-drawer-item" data-drawer-filter="collection:diamond"><span data-i18n="pill_diamond"></span><span>12</span></button>
+        <button class="nav-drawer-item" data-drawer-filter="collection:tobacco"><span data-i18n="pill_tobacco"></span><span>9</span></button>
+        <button class="nav-drawer-item" data-drawer-filter="collection:musk"><span data-i18n="pill_musk"></span><span>11</span></button>
+        <button class="nav-drawer-item" data-drawer-filter="collection:boxes"><span data-i18n="pill_boxes"></span><span>25</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer drawer-end" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h3 data-i18n="drawer_cart_title"></h3>
+      <button type="button" class="drawer-close" data-close-drawer>&times;</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-footer" id="cartFooter" style="display:none;">
+      <label class="gift-wrap-toggle">
+        <input type="checkbox" id="giftWrapCheckbox" />
+        <span data-i18n="gift_wrap_option"></span>
+      </label>
+      <div class="cart-summary-row">
+        <span data-i18n="subtotal"></span>
+        <span id="cartSubtotal"></span>
+      </div>
+      <button type="button" class="btn-whatsapp" id="checkoutWhatsappBtn" data-i18n="checkout_whatsapp"></button>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <a href="cart.html" class="shelf-view-all" style="flex:1;text-align:center;padding:8px 10px;" data-i18n="nav_cart"></a>
+        <a href="checkout.html" class="shelf-view-all" style="flex:1;text-align:center;padding:8px 10px;" data-i18n="proceed_checkout"></a>
+      </div>
+      <button type="button" style="width:100%;margin-top:10px;font-size:0.8rem;color:var(--text-muted);" id="clearCartBtn" data-i18n="clear_cart"></button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer drawer-end" id="wishlistDrawer" aria-label="Wishlist">
+    <div class="drawer-header">
+      <h3 data-i18n="drawer_wishlist_title"></h3>
+      <button type="button" class="drawer-close" data-close-drawer>&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistBody"></div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickViewModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn">&times;</button>
+      <div class="modal-visual" id="modalVisual"></div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/201000000000" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp Concierge">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.44.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.13.07.75-.17 1.43z"/></svg>
+  </a>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/visuals.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
