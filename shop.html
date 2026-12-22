@@ -60,8 +60,13 @@
 
   <main class="page-section">
     <div class="container shop-layout">
+      <button type="button" class="mobile-filter-toggle" id="mobileFilterToggleBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        <span data-i18n="filter_toggle_btn"></span>
+      </button>
+
       <!-- Sidebar Filters -->
-      <aside class="filter-sidebar">
+      <aside class="filter-sidebar" id="shopFilterSidebar">
         <div>
           <div class="filter-block-title" data-i18n="search_placeholder"></div>
           <input type="search" id="shopSearchInput" class="form-input" data-i18n-placeholder="search_placeholder" />

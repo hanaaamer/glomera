@@ -177,6 +177,8 @@
     ];
 
     container.innerHTML = shelves.map((s, idx) => {
+      const [tk, tv] = s.token.split(':');
+      const shopUrl = `shop.html?${encodeURIComponent(tk)}=${encodeURIComponent(tv)}`;
       const shelfHtml = `
         <div class="shelf-section">
           <div class="shelf-header">
@@ -185,7 +187,7 @@
               <h2 class="display-font">${t(s.title)}</h2>
             </div>
             <div class="shelf-actions">
-              <button type="button" class="shelf-view-all" data-quick="${s.token}">${t('view_all')}</button>
+              <a href="${shopUrl}" class="shelf-view-all">${t('view_all')}</a>
             </div>
           </div>
           <div class="shelf-row">
@@ -337,7 +339,7 @@
           <div class="cart-item-thumb"><img src="${VISUALS.getProductImage(p)}" alt="${productName(p)}" /></div>
           <div class="cart-item-info">
             <div class="cart-item-title">${productName(p)}</div>
-            <div class="cart-item-meta">${p.brand} • ${item.size} • ${formatPrice(item.price)}</div>
+            <div class="cart-item-meta">${brandName(p.brand)} • ${formatSize(item.size)} • ${formatPrice(item.price)}</div>
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <div class="qty-controls">
                 <button type="button" data-cart-dec="${idx}">-</button>
@@ -639,18 +641,45 @@
     renderCart();
   });
 
-  $('#clearCartBtn').addEventListener('click', () => { state.cart = []; saveCart(); });
+  function showConfirmModal(message, onConfirm) {
+    let modal = $('#glConfirmModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.className = 'modal-backdrop';
+      modal.id = 'glConfirmModal';
+      modal.style.zIndex = '220';
+      document.body.appendChild(modal);
+    }
+    modal.innerHTML = `
+      <div class="confirm-modal-card">
+        <div class="confirm-modal-icon">&#9888;</div>
+        <h3 class="display-font" style="font-size:1.3rem;color:var(--accent-noir);margin-bottom:8px;">${t('clear_cart')}</h3>
+        <p style="font-size:0.9rem;color:var(--ink-muted);line-height:1.6;">${message}</p>
+        <div class="confirm-modal-actions">
+          <button type="button" class="btn-confirm-danger" id="glConfirmYes">${t('confirm_yes')}</button>
+          <button type="button" class="btn-confirm-cancel" id="glConfirmNo">${t('confirm_cancel')}</button>
+        </div>
+      </div>
+    `;
+    modal.classList.add('open');
+    const close = () => modal.classList.remove('open');
+    modal.querySelector('#glConfirmNo').addEventListener('click', close);
+    modal.addEventListener('click', (ev) => { if (ev.target === modal) close(); });
+    modal.querySelector('#glConfirmYes').addEventListener('click', () => { close(); onConfirm(); });
+  }
 
-  $('#checkoutWhatsappBtn').addEventListener('click', () => {
-    const lines = state.cart.map((item) => {
-      const p = PRODUCTS.find((x) => x.id === item.id);
-      return `• ${productName(p)} (${item.size}) × ${item.qty} = ${formatPrice(item.price * item.qty)}`;
+  $('#clearCartBtn').addEventListener('click', () => {
+    showConfirmModal(t('confirm_clear_cart'), () => {
+      state.cart = [];
+      saveCart();
     });
-    if (state.giftWrap) lines.push(`• ${t('gift_wrap_option')}`);
-    const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0) + (state.giftWrap ? 50 : 0);
-    const msg = `${state.lang === 'ar' ? 'طلب جديد من متجر جلوميرا:' : 'New Order from GLOMERA:'}\n\n${lines.join('\n')}\n\n${t('subtotal')}: ${formatPrice(total)}`;
-    window.open(`https://wa.me/201000000000?text=${encodeURIComponent(msg)}`, '_blank');
   });
+
+  if ($('#checkoutWhatsappBtn')) {
+    $('#checkoutWhatsappBtn').addEventListener('click', () => {
+      window.location.href = 'checkout.html';
+    });
+  }
 
   $('#brandPrevBtn').addEventListener('click', () => {
     const row = $('#brandCirclesRow');

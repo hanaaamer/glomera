@@ -633,12 +633,202 @@
     renderProductDetail();
   }
 
+  function ensureSideDrawers() {
+    if ($('#spEndBackdrop')) return;
+    const backdrop = document.createElement('div');
+    backdrop.className = 'drawer-backdrop';
+    backdrop.id = 'spEndBackdrop';
+
+    const cartD = document.createElement('aside');
+    cartD.className = 'drawer drawer-end';
+    cartD.id = 'spCartDrawer';
+    cartD.innerHTML = `
+      <div class="drawer-header">
+        <h3 id="spCartDrawerTitle"></h3>
+        <button type="button" class="drawer-close" data-sp-close-end>&times;</button>
+      </div>
+      <div class="drawer-body" id="spCartDrawerBody"></div>
+      <div class="drawer-footer" id="spCartDrawerFooter" style="display:none;">
+        <label class="gift-wrap-toggle">
+          <input type="checkbox" id="spDrawerGiftWrap" />
+          <span id="spDrawerGiftText"></span>
+        </label>
+        <div class="cart-summary-row">
+          <span id="spDrawerSubLabel"></span>
+          <span id="spDrawerSubtotal"></span>
+        </div>
+        <a href="checkout.html" class="btn-gold" style="width:100%;" id="spDrawerCheckoutBtn"></a>
+        <a href="cart.html" class="shelf-view-all" style="display:block;text-align:center;margin-top:10px;padding:10px;" id="spDrawerCartBtn"></a>
+        <button type="button" style="width:100%;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(11,38,41,0.14);font-size:0.82rem;font-weight:600;color:var(--badge-hot);" id="spDrawerClearBtn"></button>
+      </div>
+    `;
+
+    const wishD = document.createElement('aside');
+    wishD.className = 'drawer drawer-end';
+    wishD.id = 'spWishDrawer';
+    wishD.innerHTML = `
+      <div class="drawer-header">
+        <h3 id="spWishDrawerTitle"></h3>
+        <button type="button" class="drawer-close" data-sp-close-end>&times;</button>
+      </div>
+      <div class="drawer-body" id="spWishDrawerBody"></div>
+    `;
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(cartD);
+    document.body.appendChild(wishD);
+
+    const closeAll = () => {
+      backdrop.classList.remove('open');
+      cartD.classList.remove('open');
+      wishD.classList.remove('open');
+    };
+    backdrop.addEventListener('click', closeAll);
+    document.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-sp-close-end]')) closeAll();
+    });
+
+    $('#spDrawerGiftWrap').addEventListener('change', (ev) => {
+      giftWrap = ev.target.checked;
+      localStorage.setItem('glomera_giftwrap', giftWrap ? '1' : '0');
+      renderSideDrawers();
+      renderCartPage();
+    });
+
+    function showConfirmModal(message, onConfirm) {
+      let modal = $('#glConfirmModal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.className = 'modal-backdrop';
+        modal.id = 'glConfirmModal';
+        modal.style.zIndex = '220';
+        document.body.appendChild(modal);
+      }
+      modal.innerHTML = `
+        <div class="confirm-modal-card">
+          <div class="confirm-modal-icon">&#9888;</div>
+          <h3 class="display-font" style="font-size:1.3rem;color:var(--accent-noir);margin-bottom:8px;">${t('clear_cart')}</h3>
+          <p style="font-size:0.9rem;color:var(--ink-muted);line-height:1.6;">${message}</p>
+          <div class="confirm-modal-actions">
+            <button type="button" class="btn-confirm-danger" id="glConfirmYes">${t('confirm_yes')}</button>
+            <button type="button" class="btn-confirm-cancel" id="glConfirmNo">${t('confirm_cancel')}</button>
+          </div>
+        </div>
+      `;
+      modal.classList.add('open');
+      const close = () => modal.classList.remove('open');
+      modal.querySelector('#glConfirmNo').addEventListener('click', close);
+      modal.addEventListener('click', (ev) => { if (ev.target === modal) close(); });
+      modal.querySelector('#glConfirmYes').addEventListener('click', () => { close(); onConfirm(); });
+    }
+
+    $('#spDrawerClearBtn').addEventListener('click', () => {
+      showConfirmModal(t('confirm_clear_cart'), () => {
+        cart = [];
+        saveCart();
+        renderSideDrawers();
+        renderCartPage();
+      });
+    });
+  }
+
+  function renderSideDrawers() {
+    if (!$('#spCartDrawer')) return;
+    $('#spCartDrawerTitle').textContent = t('drawer_cart_title');
+    $('#spDrawerGiftText').textContent = t('gift_wrap_option');
+    $('#spDrawerGiftWrap').checked = giftWrap;
+    $('#spDrawerSubLabel').textContent = t('subtotal');
+    $('#spDrawerCheckoutBtn').textContent = t('proceed_checkout');
+    $('#spDrawerCartBtn').textContent = t('nav_cart');
+    $('#spDrawerClearBtn').textContent = t('clear_cart');
+    $('#spWishDrawerTitle').textContent = t('drawer_wishlist_title');
+
+    const cBody = $('#spCartDrawerBody');
+    const cFoot = $('#spCartDrawerFooter');
+    if (cart.length === 0) {
+      cBody.innerHTML = `<p style="color:var(--text-muted);text-align:center;margin-top:40px;">${t('cart_empty')}</p>`;
+      cFoot.style.display = 'none';
+    } else {
+      cFoot.style.display = 'block';
+      cBody.innerHTML = cart.map((item, idx) => {
+        const p = PRODUCTS.find((x) => x.id === item.id);
+        if (!p) return '';
+        const imgSrc = VISUALS ? VISUALS.getProductImage(p) : (p.image || 'assets/images/cat-diamond.jpg');
+        return `
+          <div class="cart-item">
+            <div class="cart-item-thumb"><img src="${imgSrc}" alt="${productName(p)}" /></div>
+            <div class="cart-item-info">
+              <div class="cart-item-title">${productName(p)}</div>
+              <div class="cart-item-meta">${brandName(p.brand)} • ${formatSize(item.size)} • ${formatPrice(item.price)}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div class="qty-controls">
+                  <button type="button" data-cp-dec="${idx}">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" data-cp-inc="${idx}">+</button>
+                </div>
+                <button type="button" data-cp-rem="${idx}" style="font-size:0.85rem;color:var(--badge-hot);">&times;</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0) + (giftWrap ? 50 : 0);
+      $('#spDrawerSubtotal').textContent = formatPrice(sub);
+    }
+
+    const wBody = $('#spWishDrawerBody');
+    if (wishlist.length === 0) {
+      wBody.innerHTML = `<p style="color:var(--text-muted);text-align:center;margin-top:40px;">${t('wishlist_empty')}</p>`;
+    } else {
+      wBody.innerHTML = wishlist.map((id) => {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) return '';
+        const imgSrc = VISUALS ? VISUALS.getProductImage(p) : (p.image || 'assets/images/cat-diamond.jpg');
+        return `
+          <div class="cart-item">
+            <div class="cart-item-thumb"><img src="${imgSrc}" alt="${productName(p)}" /></div>
+            <div class="cart-item-info">
+              <div class="cart-item-title">${productName(p)}</div>
+              <div class="cart-item-meta">${brandName(p.brand)} • ${formatSize(p.sizeLabel)} • ${formatPrice(p.price)}</div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button type="button" class="btn-add-inline" data-sp-add="${p.id}">+ ${t('add_to_cart')}</button>
+                <button type="button" data-sp-wish="${p.id}" style="font-size:1rem;color:var(--badge-hot);">&times;</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
   // Event Delegation
   document.addEventListener('click', (e) => {
+    const cartLink = e.target.closest('.header-right a[href="cart.html"]');
+    if (cartLink) {
+      e.preventDefault();
+      ensureSideDrawers();
+      renderSideDrawers();
+      $('#spEndBackdrop').classList.add('open');
+      $('#spWishDrawer').classList.remove('open');
+      $('#spCartDrawer').classList.add('open');
+      return;
+    }
+
+    const wishLink = e.target.closest('.header-right a[href="wishlist.html"]');
+    if (wishLink) {
+      e.preventDefault();
+      ensureSideDrawers();
+      renderSideDrawers();
+      $('#spEndBackdrop').classList.add('open');
+      $('#spCartDrawer').classList.remove('open');
+      $('#spWishDrawer').classList.add('open');
+      return;
+    }
+
     const addBtn = e.target.closest('[data-sp-add]');
-    if (addBtn) { addToCart(Number(addBtn.dataset.spAdd)); return; }
+    if (addBtn) { addToCart(Number(addBtn.dataset.spAdd)); renderSideDrawers(); return; }
     const wishBtn = e.target.closest('[data-sp-wish]');
-    if (wishBtn) { toggleWishlist(Number(wishBtn.dataset.spWish)); renderShopPage(); renderWishlistPage(); return; }
+    if (wishBtn) { toggleWishlist(Number(wishBtn.dataset.spWish)); renderShopPage(); renderWishlistPage(); renderSideDrawers(); return; }
 
     const sb = e.target.closest('[data-shop-brand]');
     if (sb) { shopState.brand = sb.dataset.shopBrand; shopState.limit = 24; renderShopPage(); return; }
@@ -648,21 +838,26 @@
     if (sg) { shopState.gender = sg.dataset.shopGen; shopState.limit = 24; renderShopPage(); return; }
 
     const inc = e.target.closest('[data-cp-inc]');
-    if (inc) { cart[Number(inc.dataset.cpInc)].qty += 1; saveCart(); renderCartPage(); return; }
+    if (inc) { cart[Number(inc.dataset.cpInc)].qty += 1; saveCart(); renderCartPage(); renderSideDrawers(); return; }
     const dec = e.target.closest('[data-cp-dec]');
     if (dec) {
       const i = Number(dec.dataset.cpDec);
       if (cart[i].qty > 1) cart[i].qty -= 1; else cart.splice(i, 1);
-      saveCart(); renderCartPage(); return;
+      saveCart(); renderCartPage(); renderSideDrawers(); return;
     }
     const rem = e.target.closest('[data-cp-rem]');
-    if (rem) { cart.splice(Number(rem.dataset.cpRem), 1); saveCart(); renderCartPage(); return; }
+    if (rem) { cart.splice(Number(rem.dataset.cpRem), 1); saveCart(); renderCartPage(); renderSideDrawers(); return; }
 
     const faq = e.target.closest('[data-faq-toggle]');
     if (faq) { faq.closest('.faq-item').classList.toggle('open'); return; }
   });
 
   if ($('#shopSearchInput')) {
+    if ($('#mobileFilterToggleBtn') && $('#shopFilterSidebar')) {
+      $('#mobileFilterToggleBtn').addEventListener('click', () => {
+        $('#shopFilterSidebar').classList.toggle('open');
+      });
+    }
     $('#shopSearchInput').addEventListener('input', (e) => { shopState.search = e.target.value; shopState.limit = 24; renderShopPage(); });
     $('#shopPriceRange').addEventListener('input', (e) => { shopState.maxPrice = Number(e.target.value); renderShopPage(); });
     $('#shopSortSelect').addEventListener('change', (e) => { shopState.sort = e.target.value; renderShopPage(); });

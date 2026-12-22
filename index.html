@@ -229,33 +229,24 @@
     </div>
     <div class="drawer-body">
       <div class="nav-drawer-group">
+        <a href="index.html" class="nav-drawer-item"><span data-i18n="nav_home"></span><span>&rsaquo;</span></a>
+        <a href="shop.html" class="nav-drawer-item"><span data-i18n="nav_all"></span><span>&rsaquo;</span></a>
+        <a href="brands.html" class="nav-drawer-item"><span data-i18n="nav_brands"></span><span>&rsaquo;</span></a>
+        <a href="categories.html" class="nav-drawer-item"><span data-i18n="nav_categories"></span><span>&rsaquo;</span></a>
+      </div>
+
+      <div class="nav-drawer-group">
         <div class="nav-drawer-label" data-i18n="drawer_for"></div>
-        <button class="nav-drawer-item" data-drawer-filter="gender:men"><span data-i18n="gender_men"></span><span>›</span></button>
-        <button class="nav-drawer-item" data-drawer-filter="gender:women"><span data-i18n="gender_women"></span><span>›</span></button>
-        <button class="nav-drawer-item" data-drawer-filter="gender:unisex"><span data-i18n="gender_unisex"></span><span>›</span></button>
+        <a href="shop.html?gender=women" class="nav-drawer-item"><span data-i18n="gender_women"></span><span>&rsaquo;</span></a>
+        <a href="shop.html?gender=men" class="nav-drawer-item"><span data-i18n="gender_men"></span><span>&rsaquo;</span></a>
+        <a href="shop.html?gender=unisex" class="nav-drawer-item"><span data-i18n="gender_unisex"></span><span>&rsaquo;</span></a>
+        <a href="shop.html?collection=boxes" class="nav-drawer-item"><span data-i18n="nav_boxes"></span><span>&rsaquo;</span></a>
       </div>
 
       <div class="nav-drawer-group">
-        <div class="nav-drawer-label" data-i18n="drawer_offers"></div>
-        <button class="nav-drawer-item" data-drawer-filter="badge:sale"><span data-i18n="nav_offers"></span><span class="badge badge-sale" data-i18n="badge_sale"></span></button>
-        <button class="nav-drawer-item" data-drawer-filter="badge:hot"><span data-i18n="pill_hot"></span><span class="badge badge-hot" data-i18n="badge_hot"></span></button>
-        <button class="nav-drawer-item" data-drawer-filter="badge:new"><span data-i18n="pill_new"></span><span class="badge badge-new" data-i18n="badge_new"></span></button>
-      </div>
-
-      <div class="nav-drawer-group">
-        <div class="nav-drawer-label" data-i18n="drawer_type"></div>
-        <button class="nav-drawer-item" data-drawer-filter="type:original"><span data-i18n="type_original"></span><span>›</span></button>
-        <button class="nav-drawer-item" data-drawer-filter="type:inspired"><span data-i18n="type_inspired"></span><span>›</span></button>
-      </div>
-
-      <div class="nav-drawer-group">
-        <div class="nav-drawer-label" data-i18n="drawer_collections"></div>
-        <button class="nav-drawer-item" data-drawer-filter="brand:Ibraq"><span data-i18n="nav_ibraq"></span><span>53</span></button>
-        <button class="nav-drawer-item" data-drawer-filter="brand:Assaf"><span data-i18n="nav_assaf"></span><span>44</span></button>
-        <button class="nav-drawer-item" data-drawer-filter="collection:diamond"><span data-i18n="pill_diamond"></span><span>12</span></button>
-        <button class="nav-drawer-item" data-drawer-filter="collection:tobacco"><span data-i18n="pill_tobacco"></span><span>9</span></button>
-        <button class="nav-drawer-item" data-drawer-filter="collection:musk"><span data-i18n="pill_musk"></span><span>11</span></button>
-        <button class="nav-drawer-item" data-drawer-filter="collection:boxes"><span data-i18n="pill_boxes"></span><span>25</span></button>
+        <a href="about.html" class="nav-drawer-item"><span data-i18n="nav_about"></span><span>&rsaquo;</span></a>
+        <a href="policies.html" class="nav-drawer-item"><span data-i18n="nav_policies"></span><span>&rsaquo;</span></a>
+        <a href="contact.html" class="nav-drawer-item"><span data-i18n="nav_contact"></span><span>&rsaquo;</span></a>
       </div>
     </div>
   </aside>
@@ -276,12 +267,9 @@
         <span data-i18n="subtotal"></span>
         <span id="cartSubtotal"></span>
       </div>
-      <button type="button" class="btn-whatsapp" id="checkoutWhatsappBtn" data-i18n="checkout_whatsapp"></button>
-      <div style="display:flex;gap:8px;margin-top:10px;">
-        <a href="cart.html" class="shelf-view-all" style="flex:1;text-align:center;padding:8px 10px;" data-i18n="nav_cart"></a>
-        <a href="checkout.html" class="shelf-view-all" style="flex:1;text-align:center;padding:8px 10px;" data-i18n="proceed_checkout"></a>
-      </div>
-      <button type="button" style="width:100%;margin-top:10px;font-size:0.8rem;color:var(--text-muted);" id="clearCartBtn" data-i18n="clear_cart"></button>
+      <a href="checkout.html" class="btn-gold" style="width:100%;" data-i18n="proceed_checkout"></a>
+      <a href="cart.html" class="shelf-view-all" style="display:block;text-align:center;margin-top:10px;padding:10px;" data-i18n="nav_cart"></a>
+      <button type="button" style="width:100%;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(11,38,41,0.14);font-size:0.82rem;font-weight:600;color:var(--badge-hot);" id="clearCartBtn" data-i18n="clear_cart"></button>
     </div>
   </aside>
 
